@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal informasi Jurusan Rekayasa Perangkat Lunak SMKN 9 Medan.">
+    <title>Portal RPL SMKN 9 Medan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo">
+                <img
+                    src="logo-smkn9.png"
+                    alt="Logo SMKN 9 Medan"
+                >
+                <span>RPL SMKN 9 MEDAN</span>
+            </div>
+
+            <nav aria-label="Navigasi utama">
+                <a href="#" onclick="showHome(); return false;">Beranda</a>
+                <a href="#" onclick="openInfoModal('kurikulum'); return false;">Kurikulum</a>
+                <a href="#proyek">Karya Siswa</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- LAYOUT UTAMA -->
+        <div class="main-container">
+
+            <!-- SIDEBAR KIRI -->
+            <aside class="sidebar-left">
+                <h3>Menu Cepat</h3>
+
+                <ul>
+                    <li>
+                        <button onclick="showSchedule()">Jadwal Praktikum</button>
+                    </li>
+                    <li>
+                        <button onclick="openInfoModal('modul')">
+                            Modul Pemrograman Web
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="openInfoModal('lab')">
+                            Daftar Lab RPL
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="openInfoModal('pkl-lsp')">
+                            Info PKL & LSP
+                        </button>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- KONTEN TENGAH -->
+            <main class="content-center" id="proyek">
+                <h2>Berita & Proyek Terbaru Kelas XII RPL</h2>
+
+                <div class="card-grid">
+
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&q=80"
+                             alt="Aplikasi Inventaris QR" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">Aplikasi Inventaris QR</h3>
+                            <p class="card-text">
+                                Sistem peminjaman alat laboratorium berbasis web responsif dengan pemindaian QR Code.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80"
+                             alt="Portal CBT Online" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">Portal CBT Online</h3>
+                            <p class="card-text">
+                                Platform ujian berbasis komputer yang adaptif pada desktop lab maupun smartphone.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80"
+                             alt="E-Katalog Produk PKK" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">E-Katalog Produk PKK</h3>
+                            <p class="card-text">
+                                Etalase digital karya kreatif siswa jurusan Rekayasa Perangkat Lunak.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                       <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=80"
+     alt="Proyek Website Sekolah" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">Proyek Website Sekolah</h3>
+                            <p class="card-text">
+                                Pengembangan website sekolah sebagai media informasi dan komunikasi digital.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&q=80"
+                             alt="Belajar Coding" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">Belajar Coding</h3>
+                            <p class="card-text">
+                                Kegiatan belajar HTML, CSS, dan JavaScript untuk meningkatkan kemampuan pemrograman siswa.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80"
+                             alt="Inovasi Teknologi Digital" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title">Inovasi Teknologi Digital</h3>
+                            <p class="card-text">
+                                Kreativitas siswa RPL dalam menciptakan solusi teknologi untuk kehidupan sehari-hari.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </main>
+
+            <!-- SIDEBAR KANAN -->
+            <aside class="sidebar-right">
+                <h3>Info & Promo Lab</h3>
+
+                <div class="info-title">Uji Kompetensi LSP</div>
+                <p>
+                    Persiapkan portofolio web responsif kalian sebelum jadwal asesmen.
+                </p>
+            </aside>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer id="kontak">
+            &copy; 2026 Jurusan RPL SMK Negeri 9 Medan -
+            Modul Pemrograman Web Lanjut
+            <br>
+            Email: rpl@smkn9medan.sch.id
+        </footer>
+
+    </div>
+
+    <!-- MODAL INFORMASI -->
+    <div class="modal-overlay" id="infoModal"
+         aria-hidden="true" onclick="closeModalOnBackdrop(event)">
+
+        <div class="modal-box" role="dialog"
+             aria-modal="true" aria-labelledby="modalTitle">
+
+            <div class="modal-header">
+                <h3 id="modalTitle">Informasi</h3>
+                <button class="modal-close" onclick="closeInfoModal()"
+                        aria-label="Tutup modal">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- TOMBOL CHATBOT -->
+    <button class="ai-toggle-btn" onclick="toggleChat()">
+        🤖 Tanya Asisten RPL
+    </button>
+
+    <!-- CHATBOT -->
+    <section class="ai-chat-box" id="aiChatBox" aria-label="Asisten AI RPL">
+
+        <div class="ai-chat-header">
+            <div>
+                <div class="title">Asisten AI RPL SMKN 9</div>
+                <div class="subtitle">● Online - Siap Membantu</div>
+            </div>
+
+            <button class="ai-close-btn" onclick="toggleChat()"
+                    aria-label="Tutup chatbot">&times;</button>
+        </div>
+
+        <div class="ai-chat-messages" id="chatMessages" aria-live="polite">
+            <div class="msg bot">
+                Halo! Saya Asisten AI Jurusan RPL SMKN 9 Medan.
+                Kamu bisa bertanya tentang kurikulum, modul web,
+                daftar lab, PKL & LSP, atau coding!
+            </div>
+        </div>
+
+        <div class="ai-quick-replies">
+            <button onclick="sendQuickReply('Kurikulum RPL')">Kurikulum</button>
+            <button onclick="sendQuickReply('Modul Pemrograman Web')">Modul Web</button>
+            <button onclick="sendQuickReply('Daftar Lab RPL')">Daftar Lab</button>
+            <button onclick="sendQuickReply('Info PKL & LSP')">PKL & LSP</button>
+        </div>
+
+        <form class="ai-chat-input" id="chatForm">
+            <input type="text" id="userInput"
+                   placeholder="Ketik pertanyaan di sini..."
+                   autocomplete="off" required>
+            <button type="submit">Kirim</button>
+        </form>
+
+    </section>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
